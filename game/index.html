@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS</h1>
+    <p class="tag">an ASCII roguelike of nine regions, one @, and a pass that changes behind you</p>
+  </header>
+
+  <section id="title-screen">
+    <pre class="art" aria-hidden="true">            /\
+           /  \        *
+      /\  / /\ \   /\
+     /  \/ /  \ \ /  \      @  &lt;-- you
+    / /\  / /\  \/ /\ \        (the mountain is the rest)
+   / /  \/ /  \  / /  \
+  /_/    \____\/_/____\____
+   T  T   F    !  h   &gt;  home</pre>
+    <p>Cross a seeded mountain pass of <strong>nine connected regions</strong>, one keyboard
+    turn at a time. Each seed sets one quest: recover a <strong>relic</strong>, break a
+    <strong>curse</strong>, or drive out a <strong>beast</strong>. A true clue points the way,
+    the gear you find gets you past the danger — crampons for ice, rope for chasms, a lantern
+    for the dark, an ember cloak for ash — and when your work is done, <em>the pass changes
+    behind you</em> for the walk home. Death ends the run.</p>
+    <div class="seedrow">
+      <label for="seed">Seed</label>
+      <input id="seed" type="text" maxlength="32" autocomplete="off">
+      <button id="start">Climb</button>
+      <button id="random-seed">Random seed</button>
+    </div>
+    <p class="keys">Move <b>arrows / WASD / vi-keys</b> (diagonals too) · bump to attack ·
+    <b>.</b> wait/rest · <b>T</b> throw stone · <b>Q</b> shove · <b>Shift+move</b> dash ·
+    <b>1–4</b> use item · <b>?</b> help · <b>Shift+R</b> retry seed · <b>Shift+N</b> new seed · <b>M</b> sound</p>
+  </section>
+
+  <section id="game-screen" hidden>
+    <div id="layout">
+      <div id="map-wrap">
+        <div id="region-bar"><span id="region-name"></span><span id="quest-line"></span></div>
+        <pre id="map" aria-label="ASCII map"></pre>
+        <div id="log" aria-live="polite"></div>
+      </div>
+      <aside id="side">
+        <div class="panel"><h2>Adventurer</h2><div id="stats"></div></div>
+        <div class="panel"><h2>The Pass</h2><pre id="minimap"></pre><div id="minimap-names"></div></div>
+        <div class="panel"><h2>Gear &amp; Pack</h2><div id="pack"></div></div>
+        <div class="panel"><h2>Legend</h2><div id="legend"></div></div>
+      </aside>
+    </div>
+    <div id="end-banner" hidden></div>
+  </section>
+
+  <section id="help" hidden>
+    <h2>How to climb</h2>
+    <ul>
+      <li><b>Goal:</b> settle the seed's quest in the high regions, then return to the
+      Trailhead and step on <b>&gt;</b>. The return pass is storm-changed: avalanches,
+      dead fires, new enemies, shorter sight.</li>
+      <li><b>Gear opens the way:</b> crampons (c) tame blue ice (*), rope (r) crosses
+      chasms (v), lantern (l) lights Ash Hollow and keeps wraiths at bay, ember cloak (k)
+      blunts ash (%) and cold, ice axe (a) and summit blade (/) hit harder. Every gate can
+      be braved without its gear — at a price. Detour or bleed: your call.</li>
+      <li><b>Tactics:</b> bump to attack. <b>T</b> throws a stone (range 6). <b>Q</b> shoves
+      the foe beside you — into a chasm, river, ash or ice for bonus damage.
+      <b>Shift+move</b> dashes two tiles. Wounded enemies flee; wolves pack-hunt;
+      bandits throw stones in straight lines; goats shove <em>you</em>.</li>
+      <li><b>Warmth is the clock</b> up high. Campfires (F) and rations restore it;
+      wait (.) on a fire to heal. Meltwater (~) chills. Venom ticks.</li>
+      <li><b>Items:</b> 1 potion +10 HP · 2 ration warmth/stamina · 3 blast powder,
+      everything beside you · 4 wind scroll, to a visited campfire.</li>
+      <li>The hermit (h) and signpost (!) at the Trailhead always tell the true clue.</li>
+    </ul>
+    <button id="close-help">Back to the mountain</button>
+  </section>
+
+  <footer>Original work. No libraries, no network, no assets — just ASCII.
+  Same seed, same mountain: share a seed and compare runs.</footer>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
